@@ -1,3 +1,3 @@
 ## Setup & Installation 
 
-* [Getting Started](getting_started)
+* [Getting Started](Getting-Started-on-Windows)
