@@ -2,3 +2,4 @@
     + [Getting Started](Getting-Started-on-Windows)
 + For Developers
     + [Getting Started](Dev-Getting-Started)
+    + [JavaScript Reference](http://openiz.org/artifacts/0.1pre/openiz-js/)
