@@ -4,4 +4,4 @@
 
 ## For Developers
 
-* [Getting Started](dev/Getting-Started)
+* [Getting Started](Dev-Getting-Started)
