@@ -2,4 +2,5 @@
     + [Getting Started](Getting-Started-on-Windows)
 + For Developers
     + [Getting Started](Dev-Getting-Started)
+    + [Clinical Protocols](Dev-Protocol-XML)
     + [JavaScript Reference](http://openiz.org/artifacts/0.1pre/openiz-js/)
