@@ -43,6 +43,12 @@ The most common mood concept are:
 For the care planner and clinical protocols, we look to the Propose mood concept, as the computer and our
 protocols are simply proposed steps in a care plan.
 
+## 1.4 Setting up your Materials or other required assets
+
+Please note that OpenIZ does not treat a vaccination protocol differently than any other clinical protocol. This means that
+if you ware setting up a clinical protocol which relies on materials, places, or other entities, you must ensure that those
+entities are created appropriately. This can be done using the user interface, or alternately using a dataset file.
+
 # 2. The Protocol XML Format
 Clinical protocols are defined in the ``` protocols/ ``` directory of an applet. When 
 this applet is uploaded to the IMS, it will install the protocol into the IMS and distribute
