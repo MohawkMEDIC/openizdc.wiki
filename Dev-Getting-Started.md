@@ -149,7 +149,7 @@ applets source directory, we'll also need to reference the location of the
 org.openiz.core.pak file (as the myproject applet references that package)
 
 ```
-minims --ref=org.openiz.core.pak --applet="C:\demo\myproject"
+minims --ref=org.openiz.core.pak --ref=org.openiz.templates.pak --applet="C:\demo\myproject"
 ```
 
 If you're successful, you should see the demo application's index.html appear 

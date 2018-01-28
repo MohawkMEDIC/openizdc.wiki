@@ -256,23 +256,28 @@ previous expression. To do this we use ```<assign>```. Be default the current sc
 ```
 
 # 3 Testing your Protocol
-OpenIZ provides a utility for testing your clinical protocols before the run 
-in production. This tooling is provided by the OpenIZ Development Tool (oizdt) program
-and can be executed by running:
+The OpenIZ SDK provides a utility for testing your clinical protocols before deploying 
+in production. In order to run the debugging tool, you will need a copy of Minims (also in the SDK)
+database. This allows you to debug your protocols against configured datasources. You can obtain these files by:
+
+* Creating a backup from the OpenIZ Disconnected Client mobile application
+* Pointing the database at a configured Minims database (```--db=%localappdata%\minims\openiz.sqlite```). Note this is the default 
+operating mode when lauching the application from the start menu.
+* Creating a new database and using anonymous patients (only recommended for simple protocols)
+
+This tooling is provided by the OpenIZ Debug (oizdebug) and can be executed by running:
 
 ``` 
-> oizdt --tool=Debug --operation=CarePlan --workDir=C:\path-to-protocol
+> oizdebug --db=newdb1.sqlite --xprot
 
-Open Immunize Development Tool v0.9.7.42397
-Copyright (C) 2015 - 2017, Mohawk College of Applied Arts and Technology
-Using openiz config
+OpenIZ Debugger v1.0.0.20334 (Fredericton)
+Copyright (C) 2015-2018 Mohawk College of Applied Arts and Technology
+[Warning 2018/01/28 11:41:03] OizDebug.Core.DebugApplicationContext : Can't find the OpenIZ database, will re-install all migrations
 Loading debuggees...
-Working Directory: C:\Users\justi\OneDrive\Shared Documents\Open Immunize\documentation\myproject\protocols
-Care Plan Debugger for help use ?
+Working Directory: C:\Users\justin\Documents
+Ready...
 dbg >
 ```
-
-**Note:** The use of the development tool is covered in a different tutorial.
 
 First we want to open our clinical protocol:
 
@@ -280,25 +285,31 @@ First we want to open our clinical protocol:
 dbg >o el.protocol.vacc.hepabdvalent.xml
 ```
 
-Then we want to test it against a patient, to do this we have to 
-use the scope data query command.
+Then we want to test it against a patient. To this we either have to 
+use the scope data query command:
 
 ```
 dbg >sdq Patient name.component.value=~Justin
 INF: Patient where o => o.Names.Any(name => name.Component.Any(component => (component.Value.Contains("Justin") == True))) (0..)
 INF: 1 set to scope
-```
-
-The result of the scope is an array, so let's xchange the scope (```xs```) with item #1
-
-```
 dbg >xs [0]
 ```
 
-We could also have just setup the scope to use an anonymous patient with:
+Or, we can load a patient from JSON or XML:
 
 ```
-dbg >ss Patient '{"dateOfBirth":"2005-01-01"}'
+dbg >sfv Patient mypatient.json
+```
+
+Or we can create an instance of an anonymous patient:
+
+```
+dbg >ss Patient '{ "dateOfBirth":"2017-01-01" }'
+```
+
+Once the scope is set, we can verify the scope by dumping the scope (ds) as XML or JSON
+
+```
 dbg >dx
 <Patient xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://openiz.org/model">
   <version xsi:nil="true" />
@@ -307,10 +318,23 @@ dbg >dx
   <determinerConcept>f29f08de-78a7-4a5e-aeaf-7b545ba19a09</determinerConcept>
   <statusConcept xsi:nil="true" />
   <template xsi:nil="true" />
-  <dateOfBirth>2010-01-01</dateOfBirth>
+  <dateOfBirth>2017-01-01</dateOfBirth>
   <deceasedDatePrecision xsi:nil="true" />
   <genderConcept xsi:nil="true" />
 </Patient>
+```
+
+As JSON the command is:
+```
+dbg >dj
+{
+  "dateOfBirth": "2017-01-01",
+  "language": [],
+  "classConcept": "bacd9c6f-3fa9-481e-9636-37457962804d",
+  "determinerConcept": "f29f08de-78a7-4a5e-aeaf-7b545ba19a09",
+  "relationship": [],
+  "$type": "Patient"
+}
 ```
 
 Now we can run our clinical protocol to see what is generated
@@ -322,4 +346,19 @@ Complete result set to scope
 
 If you want to look at the care plan generated use either "dump scope" (```ds```) or "dump scope as JSON" (```dv``` or ```dj```)
 
-
+```
+dbg >dj
+{
+  "target": {
+    "dateOfBirth": "2017-01-01",
+    "language": [],
+    "classConcept": "bacd9c6f-3fa9-481e-9636-37457962804d",
+    "determinerConcept": "f29f08de-78a7-4a5e-aeaf-7b545ba19a09",
+    "relationship": [],
+    "$type": "Patient"
+  },
+  "act": [
+    {
+      "$type": "OpenIZ.Core.Model.Acts.SubstanceAdministration, OpenIZ.Core.Model",
+      "route": "d594f99f-0151-41a0-a359-282ab54683a1",
+```
