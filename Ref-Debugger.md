@@ -2,6 +2,12 @@
 The OpenIZ debugger is a tool that allows developers to interactively debug business rules, 
 and clinical protocols before pushing these changes to a production or staging environment.
 
+## Table of Contents
+
++ [1.0 Command Line Options](#10-command-line-options)
++ [2.0 Debug Shell](#20-debug-shell)
+    + [2.1 Common Commands](#21-common-commands)
+
 ## 1.0 Command Line Options
 
 **Tool:** oizdebug.exe
@@ -21,6 +27,8 @@ The following parameters are supported by the OpenIZ debugger
 ## 2.0 Debug Shell
 
 The debug shell provides basic common commands as well as debugger specific commands (for JavaScript or XProtocol).
+
+## 2.1 Common Commands
 
 | Command | Name |
 |---------|-------------|
