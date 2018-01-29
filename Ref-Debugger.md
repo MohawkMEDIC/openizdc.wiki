@@ -29,6 +29,23 @@ The debug shell provides basic common commands as well as debugger specific comm
 | [clear](#clear---clear-screen) | Clear Screen |
 | [ds](#ds---dump-scope) | Dump Scope |
 | [dj](#dj---dump-json) | Dump Scope JSON |
+| [dv](#dv---dump-view-model) | Dump Scope View Model |
+| [dx](#dx---dump-xml) | Dump Scope XML |
+| [xs](#xs---exchange-scope) | Exchange Scope |
+| [q](#q---quit) | Quit |
+| [?](#---show-help) | Show Help |
+| [dbi](#dbi---database-insert) | Database Insert |
+| [lds](#lds---list-data-services) | List Data Services |
+| [ls](#ls---list-directory) | List Directory |
+| [ofs](#ofs---output-full-stack) | Output Full Stack |
+| [pdq](#pdq---print-data-query) | Print Data Query |
+| [pwd](#pwd---print-working-directory) | Print Working Directory |
+| [ss](#ss---set-scope) | Set Scope |
+| [sd](#sd---set-database-scope) | Set Scope - Database Object|
+| [sdq](#sdq---set-database-scope-query) | Set Scope - Database Query |
+| [sfv](#sfv---set-file-view-model) | Set Scope - View Model File |
+| [sfj](#sfj---set-file-json) | Set Scope - JSON File |
+| [sfx](#sfx---set-file-xml) | Set Scope - XML File |
 
 
 ###  cd - Change Directory 
@@ -283,7 +300,7 @@ Str:  Patient (K:be6420ac-6ba8-4faa-98f6-7d9efdcd04a0, V:1c0749f3-bcdf-42af-a36a
 ...
 ```
 
-### sd1 - Set Database Scope Query
+### sdq - Set Database Scope Query
 Sets the current scope to the result of a query with optional controls
 
 **Remarks:** This operation is useful when you don't know the key of the data in a database to reproduce an issue, however you know attributes of the data.
