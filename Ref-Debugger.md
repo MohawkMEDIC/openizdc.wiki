@@ -22,6 +22,15 @@ The following parameters are supported by the OpenIZ debugger
 
 The debug shell provides basic common commands as well as debugger specific commands (for JavaScript or XProtocol).
 
+| Command | Name |
+|---------|-------------|
+| [cd](#cd---change-directory) | Change Directory |
+| [sn](#sn---scope-to-null) | Scope to Null |
+| [clear](#clear---clear-screen) | Clear Screen |
+| [ds](#ds---dump-scope) | Dump Scope |
+| [dj](#dj---dump-json) | Dump Scope JSON |
+
+
 ###  cd - Change Directory 
 Changes the working directory 
 **Example:** cd C:\sources
